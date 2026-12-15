@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="앱은 계정 소유자가 지정한 파일을 백업하고 저장 결과를 확인하는 데 필요한 데이터만 처리합니다.">
+<title>개인정보처리방침 · Ajin Drive Backup</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#122f3a;--link:#006658;--mute:#47616c;--line:#ccdbdc}
+body{margin:0;background:#f6f9f8;color:var(--ink);font:1rem/1.8 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--link);text-underline-offset:.26em}
+a:hover{color:#053b46}
+a:focus-visible{outline:3px solid #cf722e;outline-offset:.21em}
+header,footer{background:white;border-color:var(--line);border-style:solid;border-width:0 0 1px}
+.wrap{width:min(940px,90%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;padding:24px 0}
+.brand{color:var(--ink);font-size:1.12rem;font-weight:760;display:flex;align-items:center;gap:12px;text-decoration:none;letter-spacing:-.02em}
+.brand svg{width:34px;height:34px}
+nav{display:flex;flex-wrap:wrap;gap:.45em 1.5em;font-size:.94rem}
+nav a{text-decoration:none;color:var(--mute);padding:.25em 0}
+[aria-current]{color:var(--link);font-weight:760;border-bottom:2px solid}
+main{width:min(780px,90%);margin:clamp(36px,7vw,76px) auto}
+.eyebrow{display:flex;align-items:center;gap:.8em;color:var(--link);font-weight:680;font-size:.9rem}
+.eyebrow:before{content:"";width:28px;height:3px;background:#0f8775}
+h1,h2{letter-spacing:-.04em;line-height:1.36;text-wrap:balance}
+h1{margin:.32em 0 .64em;font-size:clamp(1.95rem,4.2vw,2.94rem)}
+h2{margin:0 0 .65em;font-size:1.31rem}
+.lead{max-width:42em;font-size:1.12rem;color:#355661;line-height:1.76}
+p{margin:.55em 0}
+article{margin-top:2.4em;background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 clamp(18px,4vw,40px)}
+section{padding:1.7em 0}
+section+section{border-top:1px solid var(--line)}
+ul,ol{margin:.45em 0;padding-left:1.5em}
+li+li{margin-top:.65em}
+li::marker{color:var(--link);font-weight:720}
+aside{padding:1.35em 1.6em;margin-top:1.5em;background:#e1f1ee;border-radius:14px}
+aside h2{font-size:1.09rem;margin:0}
+aside p:last-child{margin-bottom:0}
+code{font-size:.94em;background:#e1f1ee;padding:.1em .32em;border-radius:.25em}
+footer{border-width:1px 0 0;font-size:.88rem;color:var(--mute)}
+small{font-size:.9rem}
+@media(max-width:640px){.wrap{gap:.58em;padding:17px 0}nav{gap:.45em 1.08em;font-size:.87rem}section{padding:1.35em 0}.lead{font-size:1.02rem}aside{padding:1.15em}main{margin-bottom:2em}}</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html" aria-label="Ajin Drive Backup 홈"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none"><rect width="36" height="36" rx="10" fill="#075b53"/><path d="M10 22v5h16v-5M18 22V9m-6 6 6-6 6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ajin Drive Backup</a>
+<nav aria-label="안내 페이지"><a href="index.html">앱 소개</a>
+<a href="privacy.html" aria-current="page">개인정보처리방침</a>
+<a href="terms.html">이용약관</a></nav>
+</div></header>
+<main>
+<div class="eyebrow">Ajin Drive Backup</div>
+<h1>개인정보처리방침</h1>
+<p class="lead">앱은 계정 소유자가 지정한 파일을 백업하고 저장 결과를 확인하는 데 필요한 데이터만 처리합니다.</p>
+<article><section><h2>접근하는 정보와 목적</h2>
+<ul><li><strong>Google 계정</strong>　연결된 계정의 이메일 주소를 받아 SHA-256 해시로 변환한 뒤 사전에 등록한 값과 비교합니다. 일치하지 않으면 전송을 중단합니다.</li>
+<li><strong>파일과 폴더</strong>　<a href="https://developers.google.com/workspace/drive/api/guides/api-specific-auth?hl=ko">Google Drive 파일 단위 권한</a>인 <code>drive.file</code>을 사용합니다. 앱에서 만들거나 사용자가 허용한 파일에 한해 조회·수정·생성·삭제할 수 있는 권한입니다. 자동 백업은 새 사본을 저장하고 그 결과를 확인하며 드라이브의 이전 사본을 삭제하지 않습니다.</li>
+<li><strong>저장 확인 정보</strong>　Drive API에서 계정 저장용량 정보와 대상 폴더·파일의 식별자, 이름, 위치, 소유·공유 상태, 크기와 해시 등 메타데이터를 받습니다. 대상 확인, 중복 방지와 전송 검증에 사용합니다.</li></ul></section>
+<section><h2>저장 위치와 보관 기간</h2>
+<p>Google의 접근 토큰과 갱신 토큰은 소유자의 클라우드 작업 환경에서 접근을 제한한 설정 폴더에 저장합니다. 토큰은 백업 파일에 넣지 않습니다. 계정 확인용 해시와 작업 기록은 같은 작업 환경에 보관합니다. 기록에는 전송 시각, 백업 파일명, 파일 식별자, 크기와 검증값 등이 포함됩니다.</p>
+<p>선택한 파일의 내용, 상대 경로, 크기와 해시를 담은 ZIP은 암호화된 HTTPS 연결을 통해 소유자의 비공개 Google Drive 폴더로 보냅니다. 전송용 ZIP은 검증을 마치면 삭제합니다. 실패 시 재시도하거나 소유자가 삭제할 때까지 대기열에 남습니다.</p>
+<p>클라우드 설정과 기록, Google Drive 사본에는 앱이 정한 자동 만료일이 없습니다. 소유자가 직접 삭제하거나 저장 환경의 보존 기간이 끝날 때까지 남을 수 있습니다.</p></section>
+<section><h2>정보 이용과 제공</h2>
+<p>앱은 백업 처리를 위해 소유자가 사용하는 클라우드 작업 환경과 Google Drive를 이용합니다. Google API에서 받은 정보를 판매하거나 광고, 이용자 분석 또는 AI 모델 학습에 사용하지 않습니다. Google API 데이터의 이용과 이전에는 제한적 사용 요건을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy?hl=ko">Google API 서비스 사용자 데이터 정책</a>을 적용합니다.</p>
+<p>이 안내 사이트는 별도의 분석 도구나 광고 스크립트를 사용하지 않습니다. 사이트 호스팅 서비스인 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>는 보안 목적으로 방문자의 IP 주소를 기록합니다. 이 사이트는 백업 파일이나 로그인 토큰을 받지 않습니다.</p></section>
+<section><h2>연결 해제와 정보 삭제</h2>
+<ol><li>클라우드에서 백업 프로그램을 중지한 후 <a href="https://myaccount.google.com/connections">Google 계정의 연결 관리</a>에서 Ajin Drive Backup을 선택해 액세스 권한을 삭제합니다. 연결 해제만으로 기존 파일이 삭제되지는 않습니다.</li>
+<li>클라우드 작업 환경에서 앱 전용 인증 설정, 계정 확인용 해시, 전송 대기 파일과 작업 기록을 삭제합니다. 별도로 내려받은 사본이 있다면 해당 기기에서도 삭제합니다.</li>
+<li>Google Drive의 백업 폴더에서 삭제할 사본을 확인하고 <a href="https://support.google.com/drive/answer/2375102?hl=ko">휴지통으로 이동</a>합니다. 즉시 영구 삭제하려면 휴지통에서 해당 사본만 선택해 영구 삭제합니다. 이 작업은 되돌릴 수 없습니다.</li></ol></section></article>
+<aside><h2>개인정보 문의</h2><p>앱의 정보 처리나 삭제에 관한 문의는 Google 권한 동의 화면에 표시된 사용자 지원 이메일로 보내 주세요. 인증 코드나 비밀번호는 첨부하지 마세요.</p></aside>
+</main>
+<footer><div class="wrap"><small>Ajin Drive Backup</small><time datetime="2026-12-14">시행일 2026년 12월 14일</time></div></footer>
+</body>
+</html>

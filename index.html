@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="클라우드 작업 폴더에서 변경된 파일을 찾아 소유자의 비공개 Google Drive에 버전별 ZIP으로 저장하는 1인용 도구입니다.">
+<title>앱 소개 · Ajin Drive Backup</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#122f3a;--link:#006658;--mute:#47616c;--line:#ccdbdc}
+body{margin:0;background:#f6f9f8;color:var(--ink);font:1rem/1.8 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--link);text-underline-offset:.26em}
+a:hover{color:#053b46}
+a:focus-visible{outline:3px solid #cf722e;outline-offset:.21em}
+header,footer{background:white;border-color:var(--line);border-style:solid;border-width:0 0 1px}
+.wrap{width:min(940px,90%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;padding:24px 0}
+.brand{color:var(--ink);font-size:1.12rem;font-weight:760;display:flex;align-items:center;gap:12px;text-decoration:none;letter-spacing:-.02em}
+.brand svg{width:34px;height:34px}
+nav{display:flex;flex-wrap:wrap;gap:.45em 1.5em;font-size:.94rem}
+nav a{text-decoration:none;color:var(--mute);padding:.25em 0}
+[aria-current]{color:var(--link);font-weight:760;border-bottom:2px solid}
+main{width:min(780px,90%);margin:clamp(36px,7vw,76px) auto}
+.eyebrow{display:flex;align-items:center;gap:.8em;color:var(--link);font-weight:680;font-size:.9rem}
+.eyebrow:before{content:"";width:28px;height:3px;background:#0f8775}
+h1,h2{letter-spacing:-.04em;line-height:1.36;text-wrap:balance}
+h1{margin:.32em 0 .64em;font-size:clamp(1.95rem,4.2vw,2.94rem)}
+h2{margin:0 0 .65em;font-size:1.31rem}
+.lead{max-width:42em;font-size:1.12rem;color:#355661;line-height:1.76}
+p{margin:.55em 0}
+article{margin-top:2.4em;background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 clamp(18px,4vw,40px)}
+section{padding:1.7em 0}
+section+section{border-top:1px solid var(--line)}
+ul,ol{margin:.45em 0;padding-left:1.5em}
+li+li{margin-top:.65em}
+li::marker{color:var(--link);font-weight:720}
+aside{padding:1.35em 1.6em;margin-top:1.5em;background:#e1f1ee;border-radius:14px}
+aside h2{font-size:1.09rem;margin:0}
+aside p:last-child{margin-bottom:0}
+code{font-size:.94em;background:#e1f1ee;padding:.1em .32em;border-radius:.25em}
+footer{border-width:1px 0 0;font-size:.88rem;color:var(--mute)}
+small{font-size:.9rem}
+@media(max-width:640px){.wrap{gap:.58em;padding:17px 0}nav{gap:.45em 1.08em;font-size:.87rem}section{padding:1.35em 0}.lead{font-size:1.02rem}aside{padding:1.15em}main{margin-bottom:2em}}</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html" aria-label="Ajin Drive Backup 홈"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none"><rect width="36" height="36" rx="10" fill="#075b53"/><path d="M10 22v5h16v-5M18 22V9m-6 6 6-6 6 6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ajin Drive Backup</a>
+<nav aria-label="안내 페이지"><a href="index.html" aria-current="page">앱 소개</a>
+<a href="privacy.html">개인정보처리방침</a>
+<a href="terms.html">이용약관</a></nav>
+</div></header>
+<main>
+<div class="eyebrow">개인용 자동 백업</div>
+<h1>Ajin Drive Backup</h1>
+<p class="lead">클라우드 작업 폴더에서 변경된 파일을 찾아 소유자의 비공개 Google Drive에 버전별 ZIP으로 저장하는 1인용 도구입니다.</p>
+<article><section><h2>백업이 진행되는 순서</h2>
+<ol><li><strong>변경 확인</strong>　클라우드 작업 환경과 백업 프로그램이 실행되는 동안 30초마다 지정한 파일을 확인합니다. 변경 후 두 번 연속 상태가 같을 때 파일을 묶습니다.</li>
+<li><strong>계정 확인과 전송</strong>　승인된 계정과 비공개 폴더가 맞는지 확인하고 파일 목록과 검증값을 담은 ZIP을 Google Drive에 전송합니다.</li>
+<li><strong>저장 확인</strong>　전송한 크기와 Google Drive에서 확인한 SHA-256 값 등을 대조합니다. 확인을 마치면 전송용 임시 ZIP을 지웁니다. 실패한 전송은 대기열에 보관해 다시 시도합니다.</li></ol></section>
+<section><h2>어떤 파일에 접근하나요?</h2>
+<p>앱은 Google Drive의 파일 단위 권한인 <code>drive.file</code>을 요청합니다. 이 권한은 앱이 만들었거나 사용자가 앱에 접근을 허용한 특정 파일에 적용됩니다. 앱은 백업을 만들고 저장 결과를 확인하는 데 사용합니다.</p>
+<p>백업 대상에서 파일을 삭제해도 Google Drive에 저장한 과거 버전은 자동으로 지워지지 않습니다.</p></section></article>
+<aside><h2>이 페이지는 사용 안내용입니다</h2><p>백업 연결은 소유자의 클라우드 작업 환경에서 시작합니다. 여기서는 계정 로그인이나 파일 전송을 받지 않습니다.</p></aside>
+</main>
+<footer><div class="wrap"><small>Ajin Drive Backup</small><time datetime="2026-12-14">안내 기준일 2026년 12월 14일</time></div></footer>
+</body>
+</html>
